@@ -33,8 +33,8 @@ public class ControllerGyro : MonoBehaviour
         effect.right.weapon.endPosition = 8;
         effect.right.weapon.strength = 8;
 
-
         RaycastHit hit;
+
         if(Physics.Raycast(Camera.main.transform.position, targetForward, out hit, 1000.0f,LayerMask.GetMask("Interactable"))) 
         {
             if(currentTarget == null) 
