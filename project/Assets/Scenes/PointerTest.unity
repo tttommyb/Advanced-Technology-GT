@@ -332,6 +332,9 @@ GameObject:
   - component: {fileID: 361160920}
   - component: {fileID: 361160919}
   - component: {fileID: 361160921}
+  - component: {fileID: 361160922}
+  - component: {fileID: 361160923}
+  - component: {fileID: 361160924}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -380,7 +383,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 361160918}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 57ac4087ec634f447b9dd43da444e043, type: 3}
   m_Name: 
@@ -390,6 +393,171 @@ MonoBehaviour:
   - {fileID: 827979817}
   - {fileID: 1645248959}
   - {fileID: 1781781608}
+--- !u!114 &361160922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361160918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: f3f8866816d8c7a4897134ae74617ad7, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 373737f7-216b-4589-b0d0-f7a451209fb5
+    m_ActionName: 'Main/Press Triangle[/DualSenseGamepadPC/buttonNorth]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a832638e-ecb0-476f-81d0-3b6e7895a901
+    m_ActionName: 'Main/Press Circle[/DualSenseGamepadPC/buttonEast]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: f37a62a6-c0d3-4355-b5e5-8168157720fa
+    m_ActionName: 'Main/Press Square[/DualSenseGamepadPC/buttonWest]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3c967a11-4c52-4201-ab39-e39dacdff156
+    m_ActionName: 'Main/Press Cross[/DualSenseGamepadPC/buttonSouth]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 361160923}
+        m_TargetAssemblyTypeName: Weapon, Assembly-CSharp
+        m_MethodName: OnChangeWeapon
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 0ff3702a-0cd0-4268-9a46-1c5908370267
+    m_ActionName: 'Main/Dpad[/DualSenseGamepadPC/dpad]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 45a4dac0-60ca-4587-8f38-5945dbdcad2c
+    m_ActionName: 'Main/Press Share[/DualSenseGamepadPC/select]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 99965a92-2161-4c45-9d3f-af0ac408f100
+    m_ActionName: 'Main/Press Options[/DualSenseGamepadPC/start]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a10ba43c-0471-4ff2-b1b8-57349073630c
+    m_ActionName: 'Main/Press Playstation Button[/DualSenseGamepadPC/systemButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6c5bfad7-4d9e-40cc-b6a4-51b6ab824ab8
+    m_ActionName: 'Main/Press Left Stick[/DualSenseGamepadPC/leftStickPress]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 21479c52-1a4b-49e3-b93f-05bc010e1607
+    m_ActionName: 'Main/Press Right Stick[/DualSenseGamepadPC/rightStickPress]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 14bc6369-7f6b-425f-82f4-4119955b940f
+    m_ActionName: 'Main/Left Stick Pos[/DualSenseGamepadPC/leftStick]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 4df5cec8-b4d7-4094-8e10-fc0281d0875f
+    m_ActionName: 'Main/Right Stick Pos[/DualSenseGamepadPC/rightStick]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a6ac6068-3326-4b8c-bf8d-a5bf56e78d0a
+    m_ActionName: 'Main/Press Touchpad[/DualSenseGamepadPC/touchpadButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 95e1a408-7ec1-4151-aea2-d6dd21f70908
+    m_ActionName: Main/Touchpad Touch 0
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 51b07f93-8f5b-4659-96e8-0cc55cec7df6
+    m_ActionName: Main/Touchpad Touch 1
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: e0fc4c1d-3ed0-48ab-b60b-ab42285e13cd
+    m_ActionName: 'Main/Left Bumper[/DualSenseGamepadPC/leftShoulder]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: b82f8377-bbe4-4d17-82bb-355fec6f0ae5
+    m_ActionName: 'Main/Right Bumper[/DualSenseGamepadPC/rightShoulder]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 30a2157c-5fcd-4c07-a070-b03ed7f18254
+    m_ActionName: 'Main/Left Trigger[/DualSenseGamepadPC/leftTrigger]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 361160923}
+        m_TargetAssemblyTypeName: Weapon, Assembly-CSharp
+        m_MethodName: OnShootPressed
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 09394738-6b8e-4093-bc8e-4a23bc7d122e
+    m_ActionName: 'Main/Right Trigger[/DualSenseGamepadPC/rightTrigger]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 2003f06d-9f19-42f4-ad54-2665ce8eecac
+    m_ActionName: Main/Open Debug Menu
+  m_NeverAutoSwitchControlSchemes: 1
+  m_DefaultControlScheme: PS5
+  m_DefaultActionMap: Main
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
+--- !u!114 &361160923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361160918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec50c8ce0c333ee4583bb80117ee0b08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  weaponIcons:
+  - {fileID: 21300000, guid: c9666eabc4b41c24680370d7e21ffb48, type: 3}
+  - {fileID: 21300000, guid: 02ddc6bb9b8214c4c9cf96dd9eac08d9, type: 3}
+  - {fileID: 21300000, guid: 283fec6d39d8bc7468124c8df49b58bd, type: 3}
+  - {fileID: 21300000, guid: 8485e2b10d4699948b36530df2d99d33, type: 3}
+  - {fileID: 21300000, guid: 809cae00945889544a539410580bff6c, type: 3}
+  icon: {fileID: 1032374564}
+--- !u!114 &361160924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361160918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8b168934aaee1f4eb070f558660883d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gamepad
 --- !u!1 &412729557
 GameObject:
   m_ObjectHideFlags: 0
@@ -587,7 +755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &681244973
 RectTransform:
   m_ObjectHideFlags: 0
@@ -901,7 +1069,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &827979818
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1203,6 +1371,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 976945984}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1032374562
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1032374563}
+  - component: {fileID: 1032374565}
+  - component: {fileID: 1032374564}
+  m_Layer: 5
+  m_Name: WeaponIcon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1032374563
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032374562}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1381920811}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 734, y: 399}
+  m_SizeDelta: {x: 200, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1032374564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032374562}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: c9666eabc4b41c24680370d7e21ffb48, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1032374565
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032374562}
+  m_CullTransparentMesh: 1
 --- !u!1 &1200167304
 GameObject:
   m_ObjectHideFlags: 0
@@ -1439,6 +1682,7 @@ RectTransform:
   - {fileID: 827979818}
   - {fileID: 1645248960}
   - {fileID: 1781781609}
+  - {fileID: 1032374563}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1553,7 +1797,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1645248960
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1757,7 +2001,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1781781609
 RectTransform:
   m_ObjectHideFlags: 0
