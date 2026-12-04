@@ -1,38 +1,75 @@
-using System.Collections;
 using UnityEngine;
+using UnityEngine.InputSystem.PS5;
 
 public class ControllerGyro : MonoBehaviour
 {
-    Vector3 startRot;
     [SerializeField] RectTransform pointer;
-    [SerializeField] AudioSource vibrationSource;
-    GameObject currentTarget = null;
-    Vector3 pointerDirection;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    Canvas canvas;
+    Camera cam;
+    DualSenseGamepad vibrationConfiguredFor;
+    Vector3 pointerDirection = Vector3.forward;
+    Ray aimRay;
+    bool hasAim;
+
+    static DualSenseGamepad GetPad() =>
+        Gamepad.instance != null ? Gamepad.instance.GetPad() : null;
+
     void Start()
     {
-        startRot = transform.eulerAngles;
+        cam = Camera.main;
+        if (pointer != null)
+            canvas = pointer.GetComponentInParent<Canvas>()?.rootCanvas;
     }
 
-    // Update is called once per frame
     void Update()
     {
+        hasAim = false;
 
-        Gamepad.instance.GetPad().SetVibrationMode(UnityEngine.InputSystem.PS5.VibrationMode.Advanced);
-        transform.eulerAngles = Gamepad.instance.GetPad().orientation.value.eulerAngles + startRot;
-        pointerDirection = Gamepad.instance.GetPad().orientation.value * Vector3.forward;
-        pointer.localPosition = pointerDirection.normalized * 1000.0f;
-        if (Gamepad.instance.GetPad().aButton.wasPressedThisFrame) 
+        if (pointer == null) return;
+        if (cam == null) cam = Camera.main;
+        if (cam == null) return;
+        if (canvas == null) canvas = pointer.GetComponentInParent<Canvas>()?.rootCanvas;
+        if (canvas == null) return;
+
+        var pad = GetPad();
+        if (pad == null) return;
+
+        if (vibrationConfiguredFor != pad)
         {
-            Gamepad.instance.GetPad().ResetOrientation();
+            pad.SetVibrationMode(VibrationMode.Advanced);
+            vibrationConfiguredFor = pad;
         }
 
+        if (pad.aButton.wasPressedThisFrame)
+            pad.ResetOrientation();
+
+        pointerDirection = cam.transform.rotation * (pad.orientation.value * Vector3.forward);
+
+        Vector3 screenPos = cam.WorldToScreenPoint(cam.transform.position + pointerDirection * 100f);
+
+        bool inFront = screenPos.z > 0f;
+        pointer.gameObject.SetActive(inFront);
+        if (!inFront) return;
+
+        Camera uiCam = null;
+        if (canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            uiCam = canvas.worldCamera != null ? canvas.worldCamera : cam;
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            (RectTransform)pointer.parent, screenPos, uiCam, out Vector2 local);
+        pointer.anchoredPosition = local;
+
+        Vector2 drawnScreenPos = RectTransformUtility.WorldToScreenPoint(uiCam, pointer.position);
+        aimRay = cam.ScreenPointToRay(drawnScreenPos);
+        hasAim = true;
     }
 
-    public Vector3 GetPointerDirection() 
+    public bool TryGetAimRay(out Ray ray)
     {
-        return pointerDirection;
+        ray = aimRay;
+        return hasAim;
     }
 
-    
+    public Vector3 GetPointerDirection() => pointerDirection;
 }

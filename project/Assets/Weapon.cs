@@ -11,64 +11,142 @@ using UnityEngine.UI;
 
 public class Weapon : MonoBehaviour
 {
-    enum WeaponType { PISTOL, SMG, RIFLE, BOW, SHOTGUN }
+    enum WeaponType { PISTOL, SMG, RIFLE, BURST, SHOTGUN }
     [SerializeField] List<Sprite> weaponIcons;
     [SerializeField] Image icon;
+    [SerializeField] LayerMask targetLayer;
+    [SerializeField] List<AudioSource> weaponVibrations;
+    [SerializeField] List<AudioSource> weaponSoundEffects;
+    AudioSource currentVibrationSource;
+    AudioSource currentAudioSource;
     
     private TriggerEffectParam triggerEffect;
     private float lastFireTime;
     int currentWeaponSlot;
     WeaponType currentWeaponType;
     ControllerGyro gyro;
-    bool bowFullyDrawn;
+    bool isBurstFull;
     bool triggerHeld;
+    int burstCount = 0;
+    bool bursting = false;
+
+
+
+    [SerializeField] InputActionReference shoot;
 
     private void Awake()
     {
         gyro = GetComponent<ControllerGyro>();
-        SetTriggerEffectWeapon(3);
 
+        foreach (var s in weaponSoundEffects)
+            s.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Speaker;
+
+        foreach (var v in weaponVibrations)
+            v.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
+
+        currentVibrationSource = weaponVibrations[0];
+        currentAudioSource = weaponSoundEffects[0];
+
+        currentVibrationSource = weaponVibrations[0];
+        currentAudioSource = weaponSoundEffects[0];
+       
+    }
+
+    private void Start()
+    {
+        SetTriggerEffectWeapon(3);
+        currentAudioSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Speaker;
+        currentVibrationSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
     }
     // Update is called once per frame
     void Update()
     {
-       
+
+        OnShootPressed(shoot.action.ReadValue<float>());
+
     }
 
-    private void Fire() 
+    private void Fire()
     {
-        
-    }
+        currentAudioSource.PlayOnGamepad(0);
+        currentVibrationSource.PlayOnGamepad(0);
+        lastFireTime = Time.time;
 
-    public void OnShootPressed(InputAction.CallbackContext context)
-    {
-        float v = context.canceled ? 0f : context.ReadValue<float>();
+        if (gyro == null) return;
 
-        if (currentWeaponType == WeaponType.BOW)
+        if (gyro.TryGetAimRay(out Ray ray))
         {
-            if (v >= 0.95f && !bowFullyDrawn)
-            {
-                bowFullyDrawn = true;
-                SetTriggerEffectFeedback(8, 0);        // max resistance from rest: kicks the trigger back
-                Fire();                                // raycast + respawn code goes in Fire()
-            }
-            else if (v < 0.2f && bowFullyDrawn)
-            {
-                bowFullyDrawn = false;
-                SetTriggerEffectSloped(1, 8, 4, 9);    // re-arm the draw ramp
-            }
-            return;
-        }
 
-        // Other weapons: fire once per pull
-        if (v >= 0.5f && !triggerHeld) { triggerHeld = true; Fire(); }
-        else if (v < 0.5f) triggerHeld = false;
+            if (Physics.Raycast(ray, out RaycastHit hit, 1000f, targetLayer))
+            {
+                if (hit.collider.TryGetComponent<MeshRenderer>(out var mr))
+                    mr.material.color = Random.ColorHSV();
+            }
+        }
+    }
+
+    public void OnShootPressed(float value)
+    {
+        switch (currentWeaponType)
+        {
+            case WeaponType.PISTOL:
+                if (value >= 0.5f && !triggerHeld) { triggerHeld = true; Fire(); }
+                else if (value < 0.5f) triggerHeld = false;
+                break;
+
+            case WeaponType.RIFLE:
+                if (value >= 0.9f && !triggerHeld) { triggerHeld = true; Fire(); }
+                else if (value < 0.9f) triggerHeld = false;
+                break;
+
+            case WeaponType.SMG:
+                if (value > 0.05f && Time.time - lastFireTime >= 0.1f) Fire();
+                break;
+
+            case WeaponType.BURST:
+   
+                if (!bursting && !triggerHeld && value >= 0.3f)
+                {
+                    triggerHeld = true;
+                    bursting = true;
+                    burstCount = 0;
+                }
+
+
+                if (bursting && Time.time - lastFireTime >= 0.143f)
+                {
+                    Fire();
+                    burstCount++;
+                    if (burstCount >= 4)
+                    {
+                        bursting = false;
+                        SetTriggerEffectWeapon(8, 2, 8); 
+                    }
+                }
+
+
+                if (!bursting && triggerHeld && value < 0.1f)
+                {
+                    triggerHeld = false;
+                    SetTriggerEffectVibration(0, 8, 7);
+                }
+                break;
+
+            case WeaponType.SHOTGUN:
+                if (value >= 0.75f && !triggerHeld) { triggerHeld = true; Fire(); }
+                else if (value < 0.75f) triggerHeld = false;
+                break;
+        }
     }
 
     private void SetTriggerEffectWeapon(int strength = 0, int startPos = 2, int endPos = 8) 
     {
+
         if (Gamepad.instance.GetPad() != null)
         {
+            strength = Mathf.Clamp(strength, 0, 8);
+            startPos = Mathf.Clamp(startPos, 2, 7);
+            endPos = Mathf.Clamp(endPos, startPos, 8);
 
             var effect = new TriggerEffectParam(TriggerEffectMask.L2 | TriggerEffectMask.R2);
             effect.right.mode = TriggerEffectMode.Weapon;
@@ -83,6 +161,7 @@ public class Weapon : MonoBehaviour
 
     private void SetTriggerEffectSloped(int startStrength = 1,int endStrength = 8, int startPos = 2, int endPos = 9) 
     {
+
         if (Gamepad.instance.GetPad() != null)
         {
             startPos = Mathf.Clamp(startPos, 0, 8);
@@ -105,14 +184,29 @@ public class Weapon : MonoBehaviour
 
     private void SetTriggerEffectFeedback(int strength = 8, int position = 0)
     {
+
+        if (Gamepad.instance.GetPad() != null)
+        {
+            var effect = new TriggerEffectParam(TriggerEffectMask.R2);
+            effect.right.mode = TriggerEffectMode.Feedback;
+            effect.right.feedback.position = (byte)position;
+            effect.right.feedback.strength = (byte)strength;
+
+            Gamepad.instance.GetPad().SetTriggerEffect(effect);
+        }
+    }
+
+    private void SetTriggerEffectVibration(int position = 0, int amplitude = 3, int frequency = 10)
+    {
         if (Gamepad.instance.GetPad() != null)
         {
 
-            var effect = new TriggerEffectParam(TriggerEffectMask.L2 | TriggerEffectMask.R2);
-            effect.right.mode = TriggerEffectMode.Feedback;
+            var effect = new TriggerEffectParam(TriggerEffectMask.R2);
+            effect.right.mode = TriggerEffectMode.Vibration;
+            effect.right.vibration.position = (byte)position;
+            effect.right.vibration.amplitude = (byte)amplitude;
+            effect.right.vibration.frequency = (byte)frequency;
 
-            effect.right.feedback.position = (byte)position;
-            effect.right.feedback.strength = (byte)strength;
 
             Gamepad.instance.GetPad().SetTriggerEffect(effect);
         }
@@ -121,32 +215,40 @@ public class Weapon : MonoBehaviour
     public void OnChangeWeapon(InputAction.CallbackContext context)
     {
         if (!context.performed) return;
-        bowFullyDrawn = false;
+        isBurstFull = false;
         int step = Mathf.RoundToInt(context.ReadValue<Vector2>().x);
         if (step == 0) return;
 
         currentWeaponSlot = ((currentWeaponSlot + step) % 5 + 5) % 5;
         currentWeaponType = (WeaponType)currentWeaponSlot;
         icon.sprite = weaponIcons[currentWeaponSlot];
+        currentVibrationSource = weaponVibrations[currentWeaponSlot];
+        currentAudioSource = weaponSoundEffects[currentWeaponSlot];
+
+        bursting = false;
+        burstCount = 0;
+        triggerHeld = false;
 
         switch (currentWeaponType)
         {
             case (WeaponType.PISTOL):
-                SetTriggerEffectWeapon(3);
+                SetTriggerEffectWeapon(3, 2, 4);
                 break;
+
             case (WeaponType.SMG):
-                SetTriggerEffectWeapon();
+                SetTriggerEffectVibration(0, 8, 10);
                 break;
+
             case (WeaponType.RIFLE):
-                SetTriggerEffectWeapon();
+                SetTriggerEffectWeapon(7, 4, 8);
                 break;
-            case (WeaponType.BOW):
-                SetTriggerEffectSloped(1, 8, 4, 9);
-              
+
+            case (WeaponType.BURST):
+                SetTriggerEffectVibration(0, 8, 7);
+
                 break;
             case (WeaponType.SHOTGUN):
-                SetTriggerEffectWeapon();
-
+                SetTriggerEffectSloped(1, 8, 2, 6);
                 break;
 
         }
@@ -160,5 +262,9 @@ public class Weapon : MonoBehaviour
 
 
     }
+
+
+
+
 }
 
